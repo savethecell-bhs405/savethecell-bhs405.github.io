@@ -490,6 +490,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="background-music" src="petik-ceria.wav" preload="auto" loop playsinline></audio>
   <div class="reaction-overlay" id="reaction-overlay" aria-live="assertive" aria-atomic="true" aria-hidden="true">
     <div class="reaction-impact"><span class="reaction-mascot single" id="reaction-mascot" aria-hidden="true"><img id="reaction-mascot-img" src="heart-mascot-ai.png" alt=""></span><strong class="reaction-title" id="reaction-title">YAYYY!</strong><span class="reaction-detail" id="reaction-detail">Amazing answer!</span></div>
   </div>
@@ -536,8 +537,6 @@
       let soundEnabled = true;
       let musicEnabled = true;
       let audioContext;
-      let musicTimer;
-      let musicNodes = [];
       let musicLoopToken = 0;
       let reactionTimer;
       let leaderboardScores = [];
@@ -767,41 +766,23 @@
       }
       function playCorrectSound() { playTone(523.25, 0, .13, 'sine', .045); playTone(659.25, .11, .16, 'sine', .052); playTone(783.99, .23, .21, 'triangle', .055); }
       function playWrongSound() { playTone(220, 0, .22, 'sine', .052); playTone(164.81, .15, .3, 'triangle', .055); }
-      function scheduleMusicNote(frequency, start, duration, type, volume) {
-        const context = getAudioContext(); if (!context || !frequency) return;
-        const oscillator = context.createOscillator();
-        const gain = context.createGain();
-        oscillator.type = type; oscillator.frequency.setValueAtTime(frequency, start);
-        gain.gain.setValueAtTime(.0001, start);
-        gain.gain.exponentialRampToValueAtTime(volume, start + .05);
-        gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
-        oscillator.connect(gain).connect(context.destination);
-        musicNodes.push(oscillator);
-        oscillator.onended = () => { musicNodes = musicNodes.filter(node => node !== oscillator); };
-        oscillator.start(start); oscillator.stop(start + duration + .04);
-      }
       function stopBackgroundMusic() {
-        clearTimeout(musicTimer); musicTimer = undefined; musicLoopToken += 1;
-        const stopAt = audioContext ? audioContext.currentTime : 0;
-        musicNodes.splice(0).forEach(node => { try { node.stop(stopAt); } catch (_) { /* already stopped */ } });
-      }
-      function scheduleBackgroundMusic(token) {
-        if (!musicEnabled || token !== musicLoopToken || !$('game-screen').classList.contains('active')) return;
-        const context = getAudioContext(); if (!context) return;
-        const beat = .34;
-        const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23, 261.63, 329.63, 392.00, 523.25, 493.88, 440.00, 392.00, 329.63];
-        const bass = [130.81, 0, 0, 0, 146.83, 0, 0, 0, 130.81, 0, 0, 0, 164.81, 0, 0, 0];
-        const start = context.currentTime + .06;
-        melody.forEach((note, index) => {
-          scheduleMusicNote(note, start + (index * beat), beat * .84, 'sine', .018);
-          if (bass[index]) scheduleMusicNote(bass[index], start + (index * beat), beat * 1.72, 'triangle', .013);
-        });
-        musicTimer = window.setTimeout(() => scheduleBackgroundMusic(token), (melody.length * beat * 1000) - 80);
+        musicLoopToken += 1;
+        const track = $('background-music');
+        track.pause();
+        try { track.currentTime = 0; } catch (_) { /* Media may not be ready yet. */ }
       }
       function startBackgroundMusic() {
-        if (!musicEnabled) return;
-        stopBackgroundMusic(); musicLoopToken += 1;
-        scheduleBackgroundMusic(musicLoopToken);
+        if (!musicEnabled || !$('game-screen').classList.contains('active')) return;
+        const track = $('background-music');
+        const token = ++musicLoopToken;
+        track.volume = .35;
+        const playing = track.play();
+        if (playing && typeof playing.catch === 'function') playing.catch(() => {
+          if (token !== musicLoopToken || !musicEnabled) return;
+          musicEnabled = false; updateMusicToggle();
+          showToast('Tap Music to try playing the background music.');
+        });
       }
       function triggerReaction(kind, points = 0) {
         const overlay = $('reaction-overlay');
