@@ -199,11 +199,11 @@
     .question-diagram p { margin: 2px 0 0; color: #4b6b88; font-size: .85rem; text-align: center; }
     .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .answer { min-height: 73px; display: flex; align-items: center; gap: 12px; padding: 13px; color: var(--ink); border: 2px solid #d6e5f3; border-radius: 17px; background: white; font-weight: 760; text-align: left; transition: .18s ease; }
-    .answer:nth-child(4n+1) { border-color: #f49db0; background: linear-gradient(135deg, #fff2f5, #ffe3e9); } .answer:nth-child(4n+1) .answer-letter { color: white; background: linear-gradient(135deg, #fa7892, #e9476e); }
-    .answer:nth-child(4n+2) { border-color: #8fcef2; background: linear-gradient(135deg, #edfbff, #dff5ff); } .answer:nth-child(4n+2) .answer-letter { color: white; background: linear-gradient(135deg, #5fc4ee, #2c91d6); }
-    .answer:nth-child(4n+3) { border-color: #c7a5f3; background: linear-gradient(135deg, #faf3ff, #eee1ff); } .answer:nth-child(4n+3) .answer-letter { color: white; background: linear-gradient(135deg, #bb8af4, #8659cf); }
-    .answer:nth-child(4n) { border-color: #f2c96f; background: linear-gradient(135deg, #fffbee, #fff0c7); } .answer:nth-child(4n) .answer-letter { color: white; background: linear-gradient(135deg, #f5bd45, #dd8a24); }
-    .answer:hover:not(:disabled) { border-color: #5eaeec; background: #eff8ff; transform: translateY(-4px) rotate(-.25deg); box-shadow: 0 9px 16px rgba(38,113,185,.13); }
+    .answer:nth-child(4n+1) { border-color: #a978e5; background: linear-gradient(135deg, #f7eeff, #e7d4ff); } .answer:nth-child(4n+1) .answer-letter { color: white; background: #8651cb; }
+    .answer:nth-child(4n+2) { border-color: #e2bb31; background: linear-gradient(135deg, #fffbe0, #fff0a8); } .answer:nth-child(4n+2) .answer-letter { color: #533c00; background: #ffda55; }
+    .answer:nth-child(4n+3) { border-color: #74bce8; background: linear-gradient(135deg, #eaf8ff, #ccecff); } .answer:nth-child(4n+3) .answer-letter { color: white; background: #258dcc; }
+    .answer:nth-child(4n) { border-color: #f09b50; background: linear-gradient(135deg, #fff1df, #ffd8b1); } .answer:nth-child(4n) .answer-letter { color: white; background: #d96e18; }
+    .answer:hover:not(:disabled) { transform: translateY(-4px) rotate(-.25deg); box-shadow: 0 9px 16px rgba(38,113,185,.13); }
     .answer:disabled { cursor: default; }
     .answer-letter { flex: 0 0 29px; width: 29px; height: 29px; display: grid; place-items: center; color: #52708e; background: #eef5fb; border-radius: 10px; font-size: .78rem; }
     .answer.correct { color: #075e4b; border-color: #2bc9a1; background: linear-gradient(135deg, #dcfff4, #c7f8dd); box-shadow: 0 0 0 5px rgba(62,216,165,.16), 0 12px 22px rgba(41,176,128,.19); animation: answer-correct .72s cubic-bezier(.18,.86,.36,1) both; } .answer.correct .answer-letter { color: white; background: #16aa7f; }
